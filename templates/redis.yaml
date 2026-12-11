@@ -1,0 +1,25 @@
+{{- if .Values.env.REDIS_ENABLED | default .Values.redis.enabled }}
+{{- $redis := .Values.redis }}
+apiVersion: "{{ include "vshnopenwebui.redis.group" . }}/bundle"
+kind: HelmeticaRedis
+metadata:
+  name: {{ .Release.Name }}-redis
+  annotations:
+    generatedSecretname: "{{ include "vshnopenwebui.redis.targetSecret" . }}"
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}-redis
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  approval:
+    strategy: Automatic
+  version: 0.1.2
+  values:
+    backup:
+      enabled: false
+    credentials:
+      prefix: {{ include "vshnopenwebui.redis.secretprefix" . }}
+    service:
+      plan: {{ $redis.service.plan }}
+      replicas: {{ $redis.service.replicas }}
+      storage: {{ $redis.service.storage }}
+{{- end }}
