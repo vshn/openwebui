@@ -1,6 +1,6 @@
 dependencies:
 - name: open-webui
-  repository: oci://ghcr.io/vshn/openwebui/openwebui-upstream-chart
+  repository: oci://ghcr.io/vshn/openwebui-upstream-chart-mirror
   version: 17.0.0
-digest: sha256:45904df850dadafa7f0c5cb5d6420845efb9f03bbf0bdfc003ba845ad476d07e
-generated: "2026-12-14T14:58:02.922449088+01:00"
+digest: sha256:829e22f787ac89bcdbbaf7c56226d735869f1ad2f908bbb8a5bb1a4fca5be71b
+generated: "2026-12-15T10:52:10.100882667+01:00"
