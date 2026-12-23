@@ -1,9 +1,24 @@
+# The prod openwebui is only used with swiss-only providers.
+# We will add a prod-public-data environment to use with more cost-efficient providers.
 backup:
   enabled: true
   backend:
     s3:
       endpoint: objects.lpg.cloudscale.ch
       bucket: openwebui-backup-prod
+
+env:
+  BYPASS_MODEL_ACCESS_CONTROL: true
+  ENABLE_WEB_SEARCH_CONFIRMATION: true
+  ENABLE_PERSISTENT_CONFIG: false
+  IMAGE_GENERATION_MODEL: swissonly/inference-qwen-image-preview
+  EMBEDDING_MODEL: swissonly/embedding
+  OPENAI_API_CONFIGS: |
+    { 
+      "0": {
+        "api_type": "responses"
+      }
+    }
 
 configRestart:
   registry: dockerhub.vshn.net

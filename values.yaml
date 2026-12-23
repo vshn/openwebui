@@ -29,6 +29,15 @@ configRestart:
     - configmap/openwebui-vars
     - secret/openwebui-pipeline-secrets
 
+env:
+  ENABLE_IMAGE_GENERATION: true
+  EMBEDDING_CONCURRENT_REQUESTS: 10
+  EMBEDDING_ENGINE: openai
+  RAG_EMBEDDING_ENGINE: openai
+  ENABLE_WEB_SEARCH: true
+  WEB_SEARCH_ENGINE: brave
+  WEB_SEARCH_RESULT_COUNT: 10
+
 openwebui:
   affinity:
     podAntiAffinity:
@@ -39,13 +48,6 @@ openwebui:
             labelSelector:
               matchLabels:
                 app.kubernetes.io/component: openwebui
-  enableOpenaiApi: true
-  openaiApiKey: ""
-  openaiBaseApiUrl: ""
-  openaiBaseApiUrls:
-    - "https://us-ai.corp.vshn.net/api"
-  openaiApiKeysExistingSecret: openwebui-pipeline-secrets
-  openaiApiKeysExistingSecretKey: OPENAI_API_KEYS
   extraEnvVars:
     - name: ENABLE_OAUTH_GROUP_CREATION
       value: "True"

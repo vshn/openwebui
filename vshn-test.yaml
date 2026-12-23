@@ -5,6 +5,11 @@ backup:
       endpoint: objects.lpg.cloudscale.ch
       bucket: openwebui-backup-test
 
+env:
+  BYPASS_MODEL_ACCESS_CONTROL: true
+  ENABLE_WEB_SEARCH_CONFIRMATION: true
+  ENABLE_PERSISTENT_CONFIG: false
+
 configRestart:
   registry: dockerhub.vshn.net
   watch:
