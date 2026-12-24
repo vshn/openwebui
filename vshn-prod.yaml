@@ -14,6 +14,9 @@ configRestart:
 
 env:
   BYPASS_MODEL_ACCESS_CONTROL: true
+  CORS_ALLOW_ORIGIN: "https://llm-chat.corp.vshn.net"
+  HF_HUB_OFFLINE: 1
+  WEBUI_NAME: "VSHN Swiss only AI"
 
 openwebui:
   ingress:
