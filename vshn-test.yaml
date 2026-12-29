@@ -28,7 +28,7 @@ openwebui:
       endpointUrl: https://objects.rma.cloudscale.ch
       bucket: openwebui-files-test
   websocket:
-    existingSecret: test-redis-secret-428f61a2
+    existingSecret: test-redis-secret-10c7d681
 
 preBackup:
   registry: dockerhub.vshn.net

@@ -1,7 +1,7 @@
 {{- if .Values.env.REDIS_ENABLED | default .Values.redis.enabled }}
 {{- $redis := .Values.redis }}
 apiVersion: "{{ include "vshnopenwebui.redis.group" . }}/bundle"
-kind: HelmeticaRedis
+kind: Redis
 metadata:
   name: {{ .Release.Name }}-redis
   annotations:
